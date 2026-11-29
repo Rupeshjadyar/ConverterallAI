@@ -1,7 +1,7 @@
 import { Component, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { checkInputSize, MAX_INPUT_BYTES } from '../json-formatter/json-workspace';
-import { jsonToTypeScript } from '../json-tools/json-transforms';
+import { jsonToTypeScript } from './json-to-typescript';
 
 @Component({
   selector: 'app-json-to-typescript',

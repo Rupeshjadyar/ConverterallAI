@@ -1,4 +1,6 @@
-import { diffJson, jsonToCsv, jsonToTypeScript } from './json-transforms';
+import { diffJson } from '../json-diff/json-diff';
+import { jsonToCsv } from '../json-to-csv/json-to-csv';
+import { jsonToTypeScript } from '../json-to-typescript/json-to-typescript';
 
 describe('JSON developer tools', () => {
   it('ignores key order and compares array positions and precise numbers', () => {

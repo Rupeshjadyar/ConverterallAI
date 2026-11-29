@@ -1,7 +1,7 @@
 import { Component, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { checkInputSize, MAX_INPUT_BYTES } from '../json-formatter/json-workspace';
-import { diffJson } from '../json-tools/json-transforms';
+import { diffJson } from './json-diff';
 
 @Component({
   selector: 'app-json-diff',
