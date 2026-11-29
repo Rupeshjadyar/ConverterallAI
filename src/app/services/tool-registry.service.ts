@@ -32,7 +32,7 @@ export class ToolRegistryService {
   }
 
   getToolsByCategory(categoryId: string): ToolItem[] {
-    return TOOLS_DATA.filter(t => t.categoryId === categoryId);
+    return TOOLS_DATA.filter(t => t.categoryId === categoryId && t.slug !== '/image-Compressor');
   }
 
   getTopToolsByCategory(categoryId: string, limit: number = 5): ToolItem[] {

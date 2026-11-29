@@ -10,7 +10,7 @@ const output = '.generated/seo';
 const chunkSize = 500;
 const namespace = 'http://www.sitemaps.org/schemas/sitemap/0.9';
 const categories = CATEGORIES_DATA.map(category => category.slug);
-const tools = TOOLS_DATA.map(tool => tool.slug);
+const tools = TOOLS_DATA.map(tool => tool.slug).filter(path => path !== '/image-Compressor');
 const sql = 'intro syntax ddl dml dql dcl tcl joins data-types constraints functions group-by subqueries foreign-keys views playground';
 const groups = {
   pages: [
