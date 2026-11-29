@@ -88,8 +88,8 @@ export const routes: Routes = [
     },
     {
         path: 'image-Compressor',
-        loadComponent: () => import('./pages/image-processing/image-compressor/image-compressor')
-            .then(m => m.ImageCompressor)
+        redirectTo: '/image-processing/compressor',
+        pathMatch: 'full'
     },
     {
         path: 'image-processing/format-converter',

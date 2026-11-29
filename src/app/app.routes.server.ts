@@ -19,7 +19,6 @@ export const STATIC_PRERENDER_ROUTES: string[] = [
   'calculators/loan',
   'calculators/date',
   'image-processing',
-  'image-Compressor',
   'image-processing/format-converter',
   'image-processing/jpeg-to-png',
   'image-processing/cropper',
