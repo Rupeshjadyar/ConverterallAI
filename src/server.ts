@@ -34,6 +34,11 @@ for (const [alias, canonical] of Object.entries(TOOL_ALIASES)) {
   app.get(alias, (_req, res) => res.redirect(308, canonical));
 }
 
+// Keep the historical mixed-case compressor link SEO-safe on case-sensitive hosts.
+app.get('/image-Compressor', (_req, res) =>
+  res.redirect(308, '/image-processing/compressor')
+);
+
 const languageSlugs = new Set(TTS_LANGUAGES.map(language => language.slug));
 app.get('/tts/:slug', (req, res, next) => {
   if (!languageSlugs.has(req.params.slug)) return next();
