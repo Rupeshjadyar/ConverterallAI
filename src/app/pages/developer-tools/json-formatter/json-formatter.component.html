@@ -178,4 +178,12 @@
       </div>
     </div>
   </section>
+  <section class="example" aria-labelledby="json-repair-example-heading">
+    <h2 id="json-repair-example-heading">Repair a JSON syntax error</h2>
+    <p>For an API payload copied as a JavaScript object, use <strong>Validate</strong> to find the first error and <strong>Repair</strong> to review a possible correction. The example fixes an unquoted key and a trailing comma.</p>
+    <div class="example-grid">
+      <div><h3>Input</h3><pre><code>{{ '{status: "ready",}' }}</code></pre></div>
+      <div><h3>Repaired JSON</h3><pre><code>{{ '{"status": "ready"}' }}</code></pre></div>
+    </div>
+  </section>
 </div>

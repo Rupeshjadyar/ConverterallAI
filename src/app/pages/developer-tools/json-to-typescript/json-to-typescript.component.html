@@ -31,4 +31,9 @@
     <div class="actions"><button type="button" [disabled]="!hasDownload" (click)="copy(result)">Copy</button><button type="button" [disabled]="!hasDownload" (click)="download()">Download</button></div>
   </section>
   </div>
+  <section class="usage-example" aria-labelledby="example-heading">
+    <h2 id="example-heading">Create a type for an Angular API response</h2>
+    <p>Paste a representative response and name the root type ApiResponse. The example infers an array of users. It marks active as optional because one record omits it.</p>
+    <div class="example-code"><pre><code>{{ '{"users":[{"id":1,"active":true},{"id":2}]}' }}</code></pre><pre><code>{{ 'active?: boolean' }}</code></pre></div>
+  </section>
 </div>

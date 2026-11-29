@@ -4251,7 +4251,7 @@ export const TOOLS_DATA: ToolItem[] = [
     "seoTitle": "JSON Diff Checker Online | ConverterAllAI",
     "keywords": "json diff, compare JSON",
     "features": ["JSON Pointer paths for changed fields","Local file import and download"],
-    "seoDescription": "Compare two JSON documents and review added, removed, and changed values. Free browser tool with examples, file import, and downloadable results.",
+    "seoDescription": "Compare JSON online for free. See added, removed, and changed values by field path, ignore object key order, and download the diff report.",
     "h1": "Compare JSON Online & Find Changes",
     "intro": "Compare before and after API responses. Object key order is ignored and arrays are compared by position.",
     "howToSteps": [
@@ -4289,7 +4289,7 @@ export const TOOLS_DATA: ToolItem[] = [
     "seoTitle": "JSON to CSV Converter Online | ConverterAllAI",
     "keywords": "json to csv, JSON array to spreadsheet",
     "features": ["CSV headers from all records","Local file import and download"],
-    "seoDescription": "Turn JSON records into a CSV with one row per record. Free browser tool with examples, file import, and downloadable results.",
+    "seoDescription": "Convert a JSON array to CSV for Excel or Google Sheets. Preview the columns, keep nested values, and download your CSV. Free and runs in your browser.",
     "h1": "Convert JSON to CSV Online",
     "intro": "Convert a JSON object or an array of objects to a CSV for Excel or Google Sheets. Each top-level property becomes a column.",
     "howToSteps": [
@@ -4327,7 +4327,7 @@ export const TOOLS_DATA: ToolItem[] = [
     "seoTitle": "JSON to TypeScript Interfaces Online | ConverterAllAI",
     "keywords": "json to typescript, generate interfaces",
     "features": ["Optional properties and unions inferred from sample records","Local file import and download"],
-    "seoDescription": "Generate TypeScript interfaces and types from sample JSON or an API response. Free browser tool with examples, file import, and downloadable results.",
+    "seoDescription": "Generate TypeScript interfaces from JSON or an API response. Name the root type, infer optional fields and unions, and download a .ts file for Angular or Node.js.",
     "h1": "Generate TypeScript Interfaces from JSON",
     "intro": "Generate TypeScript types from sample JSON. The converter infers optional properties and unions from the values you supply.",
     "howToSteps": [

@@ -5,7 +5,9 @@ import { parse, properties } from '../json-tools/json-transforms';
 const pointer = (key: string) => '/' + key.replace(/~/g, '~0').replace(/\//g, '~1');
 
 export function diffJson(before: string, after: string): string {
-  const left = parse(before);
+  let left: JsonDocument;
+  try { left = parse(before); }
+  catch (error) { throw new Error('Before JSON. ' + (error as Error).message); }
   let right: JsonDocument;
   try { right = parse(after); }
   catch (error) { throw new Error('After JSON. ' + (error as Error).message); }
@@ -13,7 +15,7 @@ export function diffJson(before: string, after: string): string {
   const excerpt = (source: string, node: Node) =>
     source.slice(node.offset, node.offset + Math.min(node.length, 160)) + (node.length > 160 ? '…' : '');
   function compare(a: Node | undefined, b: Node | undefined, path: string): void {
-    if (changes.length >= 2000) return;
+    if (changes.length > 2000) return;
     if (a && b && a.type === b.type) {
       if (a.type === 'object') {
         const old = properties(a);
@@ -44,5 +46,5 @@ export function diffJson(before: string, after: string): string {
   }
   compare(left.root, right.root, '');
   if (!changes.length) return 'No differences found.';
-  return JSON.stringify({ changes, limitReached: changes.length === 2000 }, null, 2);
+  return JSON.stringify({ changes: changes.slice(0, 2000), limitReached: changes.length > 2000 }, null, 2);
 }

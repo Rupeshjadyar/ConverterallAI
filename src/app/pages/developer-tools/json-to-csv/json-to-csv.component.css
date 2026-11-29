@@ -45,3 +45,6 @@ tbody tr:nth-child(even) { background: #edf5f2; }
 .color-swatch { width: .9rem; height: .9rem; border-radius: 50%; border: 1px solid #728198; }
 .custom-color { min-height: 42px; padding: .35rem .65rem; border: 1px solid #818da4; border-radius: .45rem; cursor: pointer; background: var(--work-panel); color: var(--work-panel-text); }
 .custom-color input { width: 28px; height: 24px; padding: 0; border: 0; cursor: pointer; }
+.usage-example { margin-top: 1rem; }
+.example-code { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: .65rem; }
+.example-code pre { margin: 0; padding: .65rem; overflow-x: auto; border: 1px solid #bcc9db; border-radius: .4rem; }

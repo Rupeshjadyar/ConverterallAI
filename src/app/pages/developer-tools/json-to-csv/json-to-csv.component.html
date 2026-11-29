@@ -40,4 +40,9 @@
     <textarea id="json-result" #result readonly [value]="output()" spellcheck="false" wrap="off"></textarea>
     <div class="actions"><button type="button" [disabled]="!hasDownload" (click)="copy(result)">Copy</button><button type="button" [disabled]="!hasDownload" (click)="download()">Download</button></div>
   </section>
+  <section class="usage-example" aria-labelledby="example-heading">
+    <h2 id="example-heading">Open API records in a spreadsheet</h2>
+    <p>Convert an array of objects into rows for Excel or Google Sheets. The example exports a department column even though the first record has no department. Nested values are kept as JSON inside a cell.</p>
+    <div class="example-code"><pre><code>{{ '[{"name":"Mira"},{"name":"Kabir","department":"Support"}]' }}</code></pre><pre><code>{{ 'CSV columns: name, department' }}</code></pre></div>
+  </section>
 </div>

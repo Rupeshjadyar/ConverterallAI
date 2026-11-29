@@ -50,4 +50,9 @@
     <textarea id="json-result" #result readonly [value]="output()" spellcheck="false" wrap="off"></textarea>
     <div class="actions"><button type="button" [disabled]="!hasDownload" (click)="copy(result)">Copy</button><button type="button" [disabled]="!hasDownload" (click)="download()">Download</button></div></details>
   </section>
+  <section class="usage-example" aria-labelledby="example-heading">
+    <h2 id="example-heading">Compare two API responses</h2>
+    <p>Use the same endpoint before and after a deployment. The example below reports one changed field at /status. Object key order is ignored. Array elements are compared by position, so reordered items can show up as changes.</p>
+    <div class="example-code"><pre><code>{{ 'Before: {"status":"pending","id":42}' }}</code></pre><pre><code>{{ 'After: {"id":42,"status":"ready"}' }}</code></pre></div>
+  </section>
 </div>

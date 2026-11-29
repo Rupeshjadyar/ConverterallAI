@@ -38,6 +38,16 @@ for (const path of [pdf, english, hindi, json, typing, course, ...jsonTools, ...
     assert.match(page, /<meta name="description" content="[^"]+"/, path);
     assert.match(page, /"@type"\s*:\s*"BreadcrumbList"/, path);
     assert.ok(page.includes('href="' + json + '"'), path);
+    assert.match(page, /<section class="usage-example"/, path);
+  }
+  if ([json, ...jsonTools].includes(path)) {
+    assert.match(page, /<meta name="robots" content="index,\s*follow"/, path);
+    assert.ok(page.includes('property="og:url" content="' + canonicalOrigin + path + '"'), path);
+    assert.equal([...page.matchAll(/<link rel="canonical"/g)].length, 1, path);
+    const schema = [...page.matchAll(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)]
+      .flatMap(match => JSON.parse(match[1]));
+    assert.ok(schema.some(entry => [entry['@type']].flat().includes('SoftwareApplication') &&
+      entry.url === canonicalOrigin + path && entry.offers?.price === '0'), path);
   }
   if (path === typing || path === course) {
     assert.equal([...page.matchAll(/<h1\b/g)].length, 1);

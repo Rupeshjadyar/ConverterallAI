@@ -41,8 +41,35 @@ describe('JSON developer tools', () => {
   });
 
   it('reports invalid JSON and duplicate keys', () => {
+    expect(() => diffJson('{', '{}')).toThrow(/Before JSON.*Line/);
     expect(() => diffJson('{}', '{')).toThrow(/After JSON.*Line/);
     expect(() => jsonToCsv('{"a":1,"a":2}')).toThrow(/duplicate keys/);
+  });
+
+  it('signals truncation only if the diff has more than 2,000 changes', () => {
+    const replaced = (length: number) => JSON.stringify(Array.from({ length }, () => 1));
+    const original = (length: number) => JSON.stringify(Array.from({ length }, () => 0));
+    expect(JSON.parse(diffJson(original(2000), replaced(2000))).limitReached).toBe(false);
+    const report = JSON.parse(diffJson(original(2001), replaced(2001)));
+    expect(report.changes).toHaveLength(2000);
+    expect(report.limitReached).toBe(true);
+  });
+
+  it('keeps Unicode and multiline CSV fields and rejects oversized grids', () => {
+    const source = JSON.stringify({ शहर: 'मुंबई 🌟', note: 'quoted "text"\r\nsecond line' });
+    expect(jsonToCsv(source)).toBe('"शहर","note"\r\n"मुंबई 🌟","quoted ""text""\r\nsecond line"');
+    expect(() => jsonToCsv('[' + Array.from({ length: 710 }, (_, i) => '{"col' + i + '":1}').join(',') + ']'))
+      .toThrow(/500,000 cells/);
+  });
+
+  it.each(['null', 'false', '42', '"hello"'])('supports scalar JSON roots %s', source => {
+    expect(diffJson(source, source)).toBe('No differences found.');
+    expect(jsonToTypeScript(source)).toMatch(/^export type Root = (null|boolean|number|string);/);
+  });
+
+  it('rejects oversized and excessively nested JSON before conversion', () => {
+    expect(() => jsonToCsv('"' + 'x'.repeat(2 * 1024 * 1024) + '"')).toThrow(/2 MiB/);
+    expect(() => jsonToTypeScript('['.repeat(101) + '0' + ']'.repeat(101))).toThrow(/100 levels/);
   });
 
   it('processes 10,000 lines without losing records', () => {
