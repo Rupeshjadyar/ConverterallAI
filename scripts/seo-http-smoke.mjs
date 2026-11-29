@@ -7,11 +7,12 @@ const hindi = '/hi-in/tools/bmi-calculator-india';
 const english = '/calculators/bmi';
 const pdf = '/pdf-processing/compress-pdf';
 const json = '/developer-tools/json-formatter';
+const jsonTools = ['/developer-tools/json-diff', '/developer-tools/json-to-csv', '/developer-tools/json-to-typescript'];
 const typing = '/typing-speed-test';
 const course = '/typing-master';
 const games = ['/games', ...TOOLS_DATA.filter((tool) => tool.categoryId === 'games').map((tool) => tool.slug)];
 
-for (const path of [pdf, english, hindi, json, typing, course, ...games]) {
+for (const path of [pdf, english, hindi, json, typing, course, ...jsonTools, ...games]) {
   const response = await fetch(base + path + '?utm_source=smoke');
   assert.equal(response.status, 200, path);
   assert.match(response.headers.get('cache-control') ?? '', /s-maxage=300/);
@@ -31,6 +32,12 @@ for (const path of [pdf, english, hindi, json, typing, course, ...games]) {
     assert.match(page, /JSON formatting example/);
     assert.match(page, /Does formatting JSON change large numbers or duplicate keys\?/);
     assert.match(page, /"@type"\s*:\s*"BreadcrumbList"/);
+  }
+  if (jsonTools.includes(path)) {
+    assert.equal([...page.matchAll(/<h1\b/g)].length, 1, path);
+    assert.match(page, /<meta name="description" content="[^"]+"/, path);
+    assert.match(page, /"@type"\s*:\s*"BreadcrumbList"/, path);
+    assert.ok(page.includes('href="' + json + '"'), path);
   }
   if (path === typing || path === course) {
     assert.equal([...page.matchAll(/<h1\b/g)].length, 1);
@@ -97,7 +104,7 @@ for (const [, child] of children) {
   const sitemap = await response.text();
   assert.match(sitemap, /<urlset\b/, child);
   if (new URL(child).pathname === '/sitemap-tools.xml') {
-    assert.ok(sitemap.includes('<loc>' + canonicalOrigin + json + '</loc>'));
+    for (const path of [json, ...jsonTools]) assert.ok(sitemap.includes('<loc>' + canonicalOrigin + path + '</loc>'));
     assert.ok(!sitemap.includes('<loc>' + canonicalOrigin + '/developer-tools/json</loc>'));
     for (const path of [typing, course]) assert.ok(sitemap.includes('<loc>' + canonicalOrigin + path + '</loc>'));
     for (const path of ['/games/typing-test', '/typing-test', '/typing-tutor']) {

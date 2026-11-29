@@ -6,6 +6,9 @@ import { TOOLS_DATA } from '../src/app/data/tools.data.ts';
 const browser = process.argv[2] ?? 'dist/converterallai/browser';
 const canonicalPages = new Set([
   '/developer-tools/json-formatter', '/typing-speed-test', '/typing-master', '/games',
+  '/developer-tools/json-diff',
+  '/developer-tools/json-to-csv',
+  '/developer-tools/json-to-typescript',
   ...TOOLS_DATA.filter((tool) => tool.categoryId === 'games').map((tool) => tool.slug),
 ]);
 const redirects = [];

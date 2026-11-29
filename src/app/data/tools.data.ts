@@ -4238,6 +4238,120 @@ export const TOOLS_DATA: ToolItem[] = [
     "privacyNote": "Your chats and API keys are stored 100% locally in your browser and never uploaded to our servers."
   },
   {
+    "id": "json-diff",
+    "name": "JSON Diff Checker",
+    "slug": "/developer-tools/json-diff",
+    "categoryId": "developer-tools",
+    "shortDesc": "Compare two JSON documents and review added, removed, and changed values.",
+    "fullDesc": "Compare before and after API responses. Object key order is ignored and arrays are compared by position.",
+    "icon": "{ }",
+    "isPopular": false,
+    "isLatest": true,
+    "isAI": false,
+    "seoTitle": "JSON Diff Checker Online | ConverterAllAI",
+    "keywords": "json diff, compare JSON",
+    "features": ["JSON Pointer paths for changed fields","Local file import and download"],
+    "seoDescription": "Compare two JSON documents and review added, removed, and changed values. Free browser tool with examples, file import, and downloadable results.",
+    "h1": "Compare JSON Online & Find Changes",
+    "intro": "Compare before and after API responses. Object key order is ignored and arrays are compared by position.",
+    "howToSteps": [
+      "Paste or open a JSON file in each editor.",
+      "Choose Compare JSON and review the result.",
+      "Copy or download the output."
+    ],
+    "faqs": [
+      {
+        "q": "What does a JSON diff path mean?",
+        "a": "Paths identify the changed field using JSON Pointer. For example, /items/0 points to the first array item. An empty path means the whole document."
+      },
+      {
+        "q": "Is my JSON uploaded?",
+        "a": "The tool processes up to 2 MiB of input per editor on your device. Pasted text and files stay in your browser."
+      }
+    ],
+    "relatedToolPaths": [
+      "/developer-tools/json-formatter",
+      "/developer-tools/json-to-csv",
+      "/developer-tools/json-to-typescript"
+    ]
+  },
+  {
+    "id": "json-to-csv",
+    "name": "JSON to CSV Converter",
+    "slug": "/developer-tools/json-to-csv",
+    "categoryId": "developer-tools",
+    "shortDesc": "Turn JSON records into a CSV with one row per record.",
+    "fullDesc": "Convert a JSON object or an array of objects to a CSV for Excel or Google Sheets. Each top-level property becomes a column.",
+    "icon": "{ }",
+    "isPopular": false,
+    "isLatest": true,
+    "isAI": false,
+    "seoTitle": "JSON to CSV Converter Online | ConverterAllAI",
+    "keywords": "json to csv, JSON array to spreadsheet",
+    "features": ["CSV headers from all records","Local file import and download"],
+    "seoDescription": "Turn JSON records into a CSV with one row per record. Free browser tool with examples, file import, and downloadable results.",
+    "h1": "Convert JSON to CSV Online",
+    "intro": "Convert a JSON object or an array of objects to a CSV for Excel or Google Sheets. Each top-level property becomes a column.",
+    "howToSteps": [
+      "Paste JSON or select a UTF-8 JSON file.",
+      "Choose Convert to CSV and review the result.",
+      "Copy or download the output."
+    ],
+    "faqs": [
+      {
+        "q": "How does CSV handle nested JSON?",
+        "a": "Nested objects and arrays stay as compact JSON inside a cell. Missing and null values are blank. Text beginning with a spreadsheet formula marker is prefixed with an apostrophe."
+      },
+      {
+        "q": "Is my JSON uploaded?",
+        "a": "The tool processes up to 2 MiB of input per editor on your device. Pasted text and files stay in your browser."
+      }
+    ],
+    "relatedToolPaths": [
+      "/developer-tools/json-formatter",
+      "/developer-tools/json-diff",
+      "/developer-tools/json-to-typescript"
+    ]
+  },
+  {
+    "id": "json-to-typescript",
+    "name": "JSON to TypeScript Interfaces",
+    "slug": "/developer-tools/json-to-typescript",
+    "categoryId": "developer-tools",
+    "shortDesc": "Generate TypeScript interfaces and types from sample JSON or an API response.",
+    "fullDesc": "Generate TypeScript types from sample JSON. The converter infers optional properties and unions from the values you supply.",
+    "icon": "{ }",
+    "isPopular": false,
+    "isLatest": true,
+    "isAI": false,
+    "seoTitle": "JSON to TypeScript Interfaces Online | ConverterAllAI",
+    "keywords": "json to typescript, generate interfaces",
+    "features": ["Optional properties and unions inferred from sample records","Local file import and download"],
+    "seoDescription": "Generate TypeScript interfaces and types from sample JSON or an API response. Free browser tool with examples, file import, and downloadable results.",
+    "h1": "Generate TypeScript Interfaces from JSON",
+    "intro": "Generate TypeScript types from sample JSON. The converter infers optional properties and unions from the values you supply.",
+    "howToSteps": [
+      "Paste JSON or select a UTF-8 JSON file.",
+      "Choose Generate TypeScript and review the result.",
+      "Copy or download the output."
+    ],
+    "faqs": [
+      {
+        "q": "How are TypeScript types inferred from arrays?",
+        "a": "The converter checks every item. Fields missing from some objects become optional and mixed value types become unions. Empty arrays become Array<unknown>."
+      },
+      {
+        "q": "Is my JSON uploaded?",
+        "a": "The tool processes up to 2 MiB of input per editor on your device. Pasted text and files stay in your browser."
+      }
+    ],
+    "relatedToolPaths": [
+      "/developer-tools/json-formatter",
+      "/developer-tools/json-diff",
+      "/developer-tools/json-to-csv"
+    ]
+  },
+  {
     "id": "json-formatter",
     "name": "JSON Formatter & Validator",
     "slug": "/developer-tools/json-formatter",
@@ -4295,9 +4409,10 @@ export const TOOLS_DATA: ToolItem[] = [
       }
     ],
     "relatedToolPaths": [
-      "/developer-tools/sql",
-      "/developer-tools/web-tutorials",
-      "/pdf-processing/pdf-to-text"
+      "/developer-tools/json-diff",
+      "/developer-tools/json-to-csv",
+      "/developer-tools/json-to-typescript",
+      "/developer-tools/sql"
     ],
     "privacyNote": "Pasted JSON and local files stay in your browser. URL import contacts the source you enter."
   },

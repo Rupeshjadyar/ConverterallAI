@@ -480,6 +480,18 @@ export const routes: Routes = [
                 loadComponent: () => import('./pages/developer-tools/developer-tools-home.component').then(m => m.DeveloperToolsHomeComponent)
             },
             {
+                path: 'json-diff',
+                loadComponent: () => import('./pages/developer-tools/json-diff/json-diff.component').then(m => m.JsonDiffComponent)
+            },
+            {
+                path: 'json-to-csv',
+                loadComponent: () => import('./pages/developer-tools/json-to-csv/json-to-csv.component').then(m => m.JsonToCsvComponent)
+            },
+            {
+                path: 'json-to-typescript',
+                loadComponent: () => import('./pages/developer-tools/json-to-typescript/json-to-typescript.component').then(m => m.JsonToTypescriptComponent)
+            },
+            {
                 path: 'json-formatter',
                 loadComponent: () => import('./pages/developer-tools/json-formatter/json-formatter.component').then(m => m.JsonFormatterComponent)
             },

@@ -41,7 +41,7 @@ export class App implements OnInit {
   protected readonly hindiBmi = BMI_HI;
   protected get isEnglishBmi(): boolean { return this.currentPath === BMI_EN; }
   protected get showAssistant(): boolean {
-    return this.currentPath !== '/developer-tools/json-formatter';
+    return !/^\/developer-tools\/json-(?:formatter|diff|to-csv|to-typescript)$/.test(this.currentPath);
   }
 
   protected get hubTools() {
