@@ -12,6 +12,7 @@ import {
   JsonSourceError,
   MAX_INPUT_BYTES,
   parseJsonDocument,
+  textToJson,
 } from './json-workspace';
 
 type View = 'code' | 'tree';
@@ -91,9 +92,7 @@ export class JsonFormatterComponent implements OnDestroy {
   });
   readonly inputScroll = signal(0);
   readonly outputScroll = signal(0);
-  readonly inputScrollX = signal(0);
   readonly outputScrollX = signal(0);
-  readonly inputTokens = computed(() => highlightJson(this.rawJson()));
   readonly outputTokens = computed(() => highlightJson(this.output()));
   readonly inputLineCount = computed(() => countLines(this.rawJson()));
   readonly outputLineCount = computed(() => countLines(this.output()));
@@ -144,6 +143,31 @@ export class JsonFormatterComponent implements OnDestroy {
     this.changeInput(editor.value);
   }
 
+  onEditorPaste(event: ClipboardEvent, editor: HTMLTextAreaElement): void {
+    // Leave regular paste at the caret to the browser.
+    if (editor.selectionStart !== 0 || editor.selectionEnd !== editor.value.length) return;
+    const source = event.clipboardData?.getData('text/plain');
+    if (!source) return;
+    event.preventDefault();
+    try {
+      checkInputSize(source);
+      this.changeInput(source.replace(/^\uFEFF/, ''));
+      this.resetInputViewport();
+    } catch (error) {
+      this.reportError(error);
+    }
+  }
+
+  private resetInputViewport(): void {
+    this.inputScroll.set(0);
+    const editor = this.inputEditor?.nativeElement;
+    if (!editor) return;
+    if (editor.value !== this.rawJson()) editor.value = this.rawJson();
+    editor.setSelectionRange(0, 0);
+    editor.scrollTop = 0;
+    editor.scrollLeft = 0;
+  }
+
   private changeInput(source: string): void {
     source = source.replace(/\r\n?/g, '\n');
     if (source === this.rawJson()) return;
@@ -171,20 +195,20 @@ export class JsonFormatterComponent implements OnDestroy {
     if (source === undefined) return;
     this.historyIndex.set(next);
     this.replaceInput(source);
-    this.inputScroll.set(0);
+    this.resetInputViewport();
     this.inputEditor?.nativeElement.focus();
   }
 
   clearInput(): void {
     if (this.rawJson()) this.changeInput('');
     else this.replaceInput('');
-    this.inputScroll.set(0);
+    this.resetInputViewport();
     this.inputEditor?.nativeElement.focus();
   }
 
   loadSample(): void {
     this.changeInput(SAMPLE);
-    this.inputScroll.set(0);
+    this.resetInputViewport();
     this.run('format');
   }
 
@@ -222,6 +246,27 @@ export class JsonFormatterComponent implements OnDestroy {
 
     try {
       this.setResult(parseJsonDocument(this.rawJson()), indent, operation === 'sort', message);
+    } catch (error) {
+      this.clearResult();
+      this.reportError(error);
+    }
+  }
+
+  convertText(): void {
+    this.cancelPending();
+    const source = this.rawJson();
+    const indent = INDENTS[this.indentation()];
+    try {
+      let document: JsonDocument;
+      try {
+        document = parseJsonDocument(source);
+      } catch (error) {
+        if (!(error instanceof JsonSourceError) || error.offset === undefined) throw error;
+        document = parseJsonDocument(textToJson(source));
+        this.setResult(document, indent, false, 'Text converted to JSON. Review the output before using it.');
+        return;
+      }
+      this.setResult(document, indent, false, 'Input is already valid JSON.');
     } catch (error) {
       this.clearResult();
       this.reportError(error);
@@ -272,7 +317,7 @@ export class JsonFormatterComponent implements OnDestroy {
     }
     this.changeInput(result.text);
     this.result.set(result);
-    this.inputScroll.set(0);
+    this.resetInputViewport();
     this.reportSuccess('Output copied to the input editor.', result.document);
     this.inputEditor?.nativeElement.focus();
   }
@@ -302,7 +347,11 @@ export class JsonFormatterComponent implements OnDestroy {
       const source = await navigator.clipboard.readText();
       if (!this.isCurrent(operation)) return;
       if (!source.trim()) throw new JsonSourceError('The clipboard contains no JSON text.');
-      this.acceptImport(source);
+      checkInputSize(source);
+      this.changeInput(source.replace(/^\uFEFF/, ''));
+      this.resetInputViewport();
+      this.inputEditor?.nativeElement.focus({ preventScroll: true });
+      this.notice.set({ kind: 'success', message: 'Text pasted. Choose Format, Validate, Repair, or Convert text.' });
     } catch (error) {
       if (this.isCurrent(operation)) {
         this.reportError(error, 'Clipboard access is unavailable. Paste directly into the input editor.');
@@ -379,7 +428,7 @@ export class JsonFormatterComponent implements OnDestroy {
   private acceptImport(source: string): void {
     checkInputSize(source);
     this.changeInput(source.replace(/^\uFEFF/, ''));
-    this.inputScroll.set(0);
+    this.resetInputViewport();
     this.run('format');
   }
 

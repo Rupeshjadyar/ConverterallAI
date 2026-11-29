@@ -84,6 +84,7 @@ p { line-height: 1.55; }
 .page-intro p, .example p {
   margin: 0;
 }
+.page-intro p { color: var(--page-text); }
 .example p {
   color: var(--muted);
 }
@@ -245,7 +246,10 @@ textarea, .syntax-layer pre {
   tab-size: 4;
 }
 
-.syntax-layer pre { white-space: pre; }
+.syntax-layer pre {
+  width: max-content;
+  white-space: pre;
+}
 .json-key { color: #c7adff; }
 .json-string { color: #8bddb4; }
 .json-number { color: #ffca8e; }
@@ -264,7 +268,7 @@ textarea {
   box-sizing: border-box;
   resize: none;
   border: 0;
-  color: inherit;
+  color: var(--editor-text);
   background: transparent;
 }
 

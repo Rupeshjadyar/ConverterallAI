@@ -4250,7 +4250,7 @@ export const TOOLS_DATA: ToolItem[] = [
     "isLatest": false,
     "isAI": false,
     "seoTitle": "JSON Formatter & Validator Online | ConverterAllAI",
-    "seoDescription": "Beautify, minify, and validate JSON online. Find errors by line and column, repair common syntax issues, and explore a collapsible JSON tree in your browser.",
+    "seoDescription": "Beautify, minify, and validate JSON online. Find errors by line and column, repair syntax, convert text to JSON, and format files up to 2 MiB in your browser.",
     "keywords": "json formatter, json validator, beautify json, minify json, json repair, json tree viewer",
     "h1": "How to Format and Validate JSON Online",
     "intro": "Make an API response or JSON file easier to read by adding indentation. Use the tree viewer to inspect nested values, or minify valid JSON to remove extra whitespace before saving it.",
@@ -4263,7 +4263,8 @@ export const TOOLS_DATA: ToolItem[] = [
     "features": [
       "Line and column diagnostics with a shortcut to the error",
       "Formatting with two, three, or four spaces, tabs, or compact output",
-      "Side-by-side editors with syntax highlighting and a collapsible JSON tree viewer",
+      "Side-by-side editors with highlighted output and a collapsible JSON tree viewer",
+      "Convert key-value lines and plain text to JSON",
       "Exact number text and duplicate keys preserved when formatting, minifying, or sorting",
       "Browser-based repair with a separate output for reviewing changes"
     ],
@@ -4275,6 +4276,10 @@ export const TOOLS_DATA: ToolItem[] = [
       {
         "q": "Does formatting JSON change large numbers or duplicate keys?",
         "a": "Format, Minify, and Sort keys preserve the exact digits, exponent notation, and duplicate entries in valid JSON. The editor flags duplicate keys because applications can interpret them differently."
+      },
+      {
+        "q": "How do I convert text to JSON?",
+        "a": "Paste one key-value pair per line, such as name: Mira or active=true, and click Convert text. JSON values like numbers, booleans, arrays, and null retain their types. Other values become strings. A paragraph is saved as a single text field."
       },
       {
         "q": "What is the maximum JSON file size?",

@@ -40,6 +40,9 @@ export class App implements OnInit {
   private registry = inject(ToolRegistryService);
   protected readonly hindiBmi = BMI_HI;
   protected get isEnglishBmi(): boolean { return this.currentPath === BMI_EN; }
+  protected get showAssistant(): boolean {
+    return this.currentPath !== '/developer-tools/json-formatter';
+  }
 
   protected get hubTools() {
     const category = this.registry.getCategoryBySlug(this.currentPath);

@@ -72,6 +72,30 @@ export function checkInputSize(source: string): void {
   }
 }
 
+const TEXT_PAIR = /^([\p{L}_][\p{L}\p{N}_. \t-]*)(?::(?!\/\/)|=)\s*(.*)$/u;
+
+export function textToJson(source: string): string {
+  const lines = source.split('\n').map((line) => line.trim()).filter(Boolean);
+  if (!lines.length) throw new JsonSourceError('Enter some text to convert.');
+
+  const properties: string[] = [];
+  for (const line of lines) {
+    const pair = TEXT_PAIR.exec(line);
+    if (!pair) return JSON.stringify({ text: source });
+
+    const key = JSON.stringify(pair[1].trimEnd());
+    const value = pair[2];
+    try {
+      // Keep exact number spelling and duplicate keys in values that are already JSON.
+      JSON.parse(value);
+      properties.push(key + ':' + value);
+    } catch {
+      properties.push(key + ':' + JSON.stringify(value));
+    }
+  }
+  return '{' + properties.join(',') + '}';
+}
+
 export function parseJsonDocument(source: string): JsonDocument {
   checkInputSize(source);
   if (!source.trim()) throw new JsonSourceError('Enter a JSON value to continue.');

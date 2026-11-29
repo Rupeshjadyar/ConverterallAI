@@ -1,7 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { JsonFormatterComponent } from './json-formatter.component';
-import { formatJsonDocument, highlightJson, JsonSourceError, parseJsonDocument } from './json-workspace';
+import { formatJsonDocument, highlightJson, JsonSourceError, parseJsonDocument, textToJson } from './json-workspace';
 
 describe('JsonFormatterComponent', () => {
   let component: JsonFormatterComponent;
@@ -45,6 +45,25 @@ describe('JsonFormatterComponent', () => {
     expect(fixture.nativeElement.querySelector('textarea').selectionStart).toBe(9);
   });
 
+  it('shows a whole-document paste from the start and formats it without changing the input', () => {
+    enter('{"before":true}');
+    const editor: HTMLTextAreaElement = fixture.nativeElement.querySelector('textarea');
+    editor.select();
+    const source = JSON.stringify({ items: Array.from({ length: 200 }, (_, index) => ({ index })) });
+    const paste = new Event('paste', { cancelable: true });
+    Object.defineProperty(paste, 'clipboardData', { value: { getData: () => source } });
+    editor.dispatchEvent(paste);
+    fixture.detectChanges();
+
+    expect(paste.defaultPrevented).toBe(true);
+    expect(editor.value).toBe(source);
+    expect(editor.selectionStart).toBe(0);
+    expect(editor.classList.contains('highlighted')).toBe(false);
+    component.run('format');
+    expect(component.output()).toBe(JSON.stringify(JSON.parse(source), null, 2));
+    expect(editor.value).toBe(source);
+  });
+
   it('keeps the original input while previewing a strict JSON repair', async () => {
     const source = `{name: "O'Brien", list: [1,],}`;
     enter(source);
@@ -79,6 +98,20 @@ describe('JsonFormatterComponent', () => {
 });
 
 describe('JSON document transformations', () => {
+  it('converts key-value text without rounding numbers or removing duplicate keys', () => {
+    const source = 'name: Mira\nactive=true\nid: 9007199254740993\ntags: ["json"]\nid: -0';
+    const document = parseJsonDocument(textToJson(source));
+    expect(document.duplicateKeys).toBe(1);
+    expect(formatJsonDocument(document, '')).toBe(
+      '{"name":"Mira","active":true,"id":9007199254740993,"tags":["json"],"id":-0}',
+    );
+  });
+
+  it('keeps the whole paragraph as text when the input is not all key-value pairs', () => {
+    const source = 'name: Mira\nA second line without a separator.\n';
+    expect(JSON.parse(textToJson(source))).toEqual({ text: source });
+  });
+
   it('highlights raw tokens without changing the source text', () => {
     const source = '{\n  "label": "<example>", "ready": true, "id": 9007199254740993\n}';
     const tokens = highlightJson(source)!;
