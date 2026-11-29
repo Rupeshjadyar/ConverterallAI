@@ -1,4 +1,4 @@
-<div class="json-page" [class.focus-mode]="focusMode()" [class.light-background]="lightBackground()" [style.--workspace-background]="background()" (keydown)="handleKeydown($event)">
+<div class="json-page" [class.focus-mode]="focusMode()" [class.light-background]="theme.light()" [style.--workspace-background]="theme.color()" (keydown)="handleKeydown($event)">
   <nav class="breadcrumbs" aria-label="JSON Formatter breadcrumb">
     <a routerLink="/">Home</a><span aria-hidden="true">/</span>
     <a routerLink="/developer-tools">Developer Tools</a><span aria-hidden="true">/</span>
@@ -11,13 +11,13 @@
       <p>Beautify, minify, and validate JSON in your browser.</p>
     </div>
     <div class="background-picker" role="group" aria-label="Formatter background">
-      @for (preset of backgrounds; track preset.name) {
-        <button type="button" [attr.aria-pressed]="background() === preset.color" (click)="chooseBackground(preset.color)">
+      @for (preset of theme.presets; track preset.name) {
+        <button type="button" [attr.aria-pressed]="theme.color() === preset.color" (click)="theme.choose(preset.color)">
           <span class="color-swatch" [style.background]="preset.color" aria-hidden="true"></span>{{ preset.name }}
         </button>
       }
       <label class="custom-color">
-        <input #colorInput type="color" [value]="background()" (input)="chooseBackground(colorInput.value)" aria-label="Choose background color" />
+        <input #colorInput type="color" [value]="theme.color()" (input)="theme.choose(colorInput.value)" aria-label="Choose background color" />
         <span>Custom color</span>
       </label>
     </div>

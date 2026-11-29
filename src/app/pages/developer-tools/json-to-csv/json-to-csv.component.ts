@@ -1,5 +1,6 @@
 import { Component, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { createJsonBackground } from '../json-tools/json-background';
 import { checkInputSize, MAX_INPUT_BYTES } from '../json-formatter/json-workspace';
 import { buildCsv } from './json-to-csv';
 
@@ -10,6 +11,7 @@ import { buildCsv } from './json-to-csv';
   styleUrl: './json-to-csv.component.css',
 })
 export class JsonToCsvComponent {
+  readonly theme = createJsonBackground('converterallai.json-to-csv.background');
   readonly source = signal('');
   readonly output = signal('');
   readonly preview = signal<ReturnType<typeof buildCsv> | null>(null);

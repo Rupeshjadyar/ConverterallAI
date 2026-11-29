@@ -1,7 +1,18 @@
-<div class="workbench">
+<div class="workbench" [class.light-background]="theme.light()" [style.--workspace-background]="theme.color()">
   <nav aria-label="Breadcrumb"><a routerLink="/">Home</a> / <a routerLink="/developer-tools">Developer Tools</a> / <span aria-current="page">JSON Diff Checker</span></nav>
   <h1>JSON Diff Checker</h1>
   <p>Compare two JSON documents and review added, removed, and changed values. Your files stay in your browser.</p>
+  <div class="background-picker" role="group" aria-label="Workspace background">
+    @for (preset of theme.presets; track preset.name) {
+      <button type="button" [attr.aria-pressed]="theme.color() === preset.color" (click)="theme.choose(preset.color)">
+        <span class="color-swatch" [style.background]="preset.color" aria-hidden="true"></span>{{ preset.name }}
+      </button>
+    }
+    <label class="custom-color">
+      <input #colorInput type="color" [value]="theme.color()" (input)="theme.choose(colorInput.value)" aria-label="Choose background color" />
+      <span>Custom color</span>
+    </label>
+  </div>
   <div class="actions"><button type="button" (click)="sample()">Load example</button><button type="button" (click)="edit(''); edit('', true)">Clear</button></div>
   <div class="editors">
     <section>

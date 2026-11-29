@@ -1,5 +1,6 @@
 import { Component, computed, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { createJsonBackground } from '../json-tools/json-background';
 import { checkInputSize, MAX_INPUT_BYTES } from '../json-formatter/json-workspace';
 import { diffJson } from './json-diff';
 
@@ -10,6 +11,7 @@ import { diffJson } from './json-diff';
   styleUrl: './json-diff.component.css',
 })
 export class JsonDiffComponent {
+  readonly theme = createJsonBackground('converterallai.json-diff.background');
   readonly source = signal('');
   readonly after = signal('');
   readonly output = signal('');

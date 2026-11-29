@@ -1,5 +1,6 @@
 import { Component, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { createJsonBackground } from '../json-tools/json-background';
 import { checkInputSize, MAX_INPUT_BYTES } from '../json-formatter/json-workspace';
 import { jsonToTypeScript } from './json-to-typescript';
 
@@ -10,6 +11,7 @@ import { jsonToTypeScript } from './json-to-typescript';
   styleUrl: './json-to-typescript.component.css',
 })
 export class JsonToTypescriptComponent {
+  readonly theme = createJsonBackground('converterallai.json-to-typescript.background');
   readonly source = signal('');
   readonly output = signal('');
   readonly rootName = signal('Root');
