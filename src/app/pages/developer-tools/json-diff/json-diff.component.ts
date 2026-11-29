@@ -1,4 +1,4 @@
-import { Component, signal } from '@angular/core';
+import { Component, computed, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { checkInputSize, MAX_INPUT_BYTES } from '../json-formatter/json-workspace';
 import { diffJson } from './json-diff';
@@ -13,6 +13,13 @@ export class JsonDiffComponent {
   readonly source = signal('');
   readonly after = signal('');
   readonly output = signal('');
+  readonly report = computed(() => {
+    const output = this.output();
+    return this.hasDownload && output ? JSON.parse(output) as {
+      changes: { type: string; path: string; before?: string; after?: string }[];
+      limitReached: boolean;
+    } : null;
+  });
   readonly status = signal('');
   readonly error = signal(false);
   private revision = 0;

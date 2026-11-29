@@ -1,5 +1,5 @@
 import { diffJson } from '../json-diff/json-diff';
-import { jsonToCsv } from '../json-to-csv/json-to-csv';
+import { buildCsv, jsonToCsv } from '../json-to-csv/json-to-csv';
 import { jsonToTypeScript } from '../json-to-typescript/json-to-typescript';
 
 describe('JSON developer tools', () => {
@@ -26,6 +26,18 @@ describe('JSON developer tools', () => {
     expect(output).toContain('"id": number | string;');
     expect(output).toContain('"active"?: boolean;');
     expect(output).toContain('"tags"?: Array<unknown>;');
+  });
+
+  it('limits the spreadsheet preview while retaining all rows and columns in the export', () => {
+    const row = Object.fromEntries(Array.from({ length: 14 }, (_, i) => ['col' + i, i]));
+    const source = JSON.stringify(Array.from({ length: 15 }, () => row));
+    const result = buildCsv(source);
+    expect(result.preview).toHaveLength(11);
+    expect(result.preview[0]).toHaveLength(12);
+    expect(result.rowCount).toBe(15);
+    expect(result.columnCount).toBe(14);
+    expect(result.text.split('\r\n')).toHaveLength(16);
+    expect(result.text).toContain('"col13"');
   });
 
   it('reports invalid JSON and duplicate keys', () => {

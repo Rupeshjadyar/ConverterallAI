@@ -1,7 +1,7 @@
 import { Component, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { checkInputSize, MAX_INPUT_BYTES } from '../json-formatter/json-workspace';
-import { jsonToCsv } from './json-to-csv';
+import { buildCsv } from './json-to-csv';
 
 @Component({
   selector: 'app-json-to-csv',
@@ -12,6 +12,7 @@ import { jsonToCsv } from './json-to-csv';
 export class JsonToCsvComponent {
   readonly source = signal('');
   readonly output = signal('');
+  readonly preview = signal<ReturnType<typeof buildCsv> | null>(null);
   readonly status = signal('');
   readonly error = signal(false);
   private revision = 0;
@@ -19,6 +20,7 @@ export class JsonToCsvComponent {
   edit(value: string): void {
     this.revision++;
     this.output.set('');
+    this.preview.set(null);
     this.status.set('');
     this.error.set(false);
     this.source.set(value);
@@ -60,12 +62,14 @@ export class JsonToCsvComponent {
   run(): void {
     this.revision++;
     this.output.set('');
+    this.preview.set(null);
     this.error.set(false);
     try {
       const source = this.source().replace(/\r\n?/g, '\n').replace(/^\uFEFF/, '');
       checkInputSize(source);
-      const result = jsonToCsv(source);
-      this.output.set(result);
+      const result = buildCsv(source);
+      this.preview.set(result);
+      this.output.set(result.text);
       this.status.set('Output ready.');
     } catch (error) { this.fail(error); }
   }

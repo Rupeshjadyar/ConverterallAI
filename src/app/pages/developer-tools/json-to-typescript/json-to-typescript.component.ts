@@ -12,6 +12,7 @@ import { jsonToTypeScript } from './json-to-typescript';
 export class JsonToTypescriptComponent {
   readonly source = signal('');
   readonly output = signal('');
+  readonly rootName = signal('Root');
   readonly status = signal('');
   readonly error = signal(false);
   private revision = 0;
@@ -64,7 +65,11 @@ export class JsonToTypescriptComponent {
     try {
       const source = this.source().replace(/\r\n?/g, '\n').replace(/^\uFEFF/, '');
       checkInputSize(source);
-      const result = jsonToTypeScript(source);
+      const name = this.rootName().trim() || 'Root';
+      if (!/^[A-Z][A-Za-z0-9_]{0,59}$/.test(name)) {
+        throw new Error('Start the type name with a capital letter and use up to 60 letters, numbers, or underscores.');
+      }
+      const result = jsonToTypeScript(source).replace(/^export (interface|type) Root\b/, 'export $1 ' + name);
       this.output.set(result);
       this.status.set('Output ready.');
     } catch (error) { this.fail(error); }

@@ -20,8 +20,23 @@
   <button type="button" class="primary" (click)="run()">Compare JSON</button>
   <p role="status" [class.error]="error()">{{ status() }}</p>
   <section>
-    <h2><label for="json-result">Output</label></h2>
+    <h2>Changes</h2>
+    @if (report(); as result) {
+      <p>{{ result.changes.length }} changes @if (result.limitReached) { · preview limit reached }</p>
+      <div class="table-wrap">
+        <table><thead><tr><th>Change</th><th>JSON path</th><th>Before</th><th>After</th></tr></thead>
+          <tbody>
+            @for (change of result.changes.slice(0, 100); track change.path) {
+              <tr><td><span class="change" [class]="change.type">{{ change.type }}</span></td><td><code>{{ change.path || '(root)' }}</code></td><td><code>{{ change.before ?? '—' }}</code></td><td><code>{{ change.after ?? '—' }}</code></td></tr>
+            }
+          </tbody>
+        </table>
+      </div>
+      @if (result.changes.length > 100) { <p>Showing 100 changes. Download the report for the full list of reported changes.</p> }
+    }
+    <details [open]="hasDownload"><summary>JSON report</summary>
+    <h3><label for="json-result">Output</label></h3>
     <textarea id="json-result" #result readonly [value]="output()" spellcheck="false" wrap="off"></textarea>
-    <div class="actions"><button type="button" [disabled]="!hasDownload" (click)="copy(result)">Copy</button><button type="button" [disabled]="!hasDownload" (click)="download()">Download</button></div>
+    <div class="actions"><button type="button" [disabled]="!hasDownload" (click)="copy(result)">Copy</button><button type="button" [disabled]="!hasDownload" (click)="download()">Download</button></div></details>
   </section>
 </div>

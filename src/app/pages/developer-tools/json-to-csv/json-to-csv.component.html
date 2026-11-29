@@ -14,7 +14,18 @@
   <button type="button" class="primary" (click)="run()">Convert to CSV</button>
   <p role="status" [class.error]="error()">{{ status() }}</p>
   <section>
-    <h2><label for="json-result">Output</label></h2>
+    <h2>Spreadsheet preview</h2>
+    @if (preview(); as result) {
+      <p>{{ result.rowCount }} rows · {{ result.columnCount }} columns</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr>@for (column of result.preview[0]; track $index) { <th>{{ column }}</th> }</tr></thead>
+          <tbody>@for (row of result.preview.slice(1); track $index) { <tr>@for (cell of row; track $index) { <td>{{ cell }}</td> }</tr> }</tbody>
+        </table>
+      </div>
+      @if (result.rowCount > 10 || result.columnCount > 12) { <p>Preview shows up to 10 rows and 12 columns. The CSV includes all rows and columns.</p> }
+    }
+    <h3><label for="json-result">Output</label></h3>
     <textarea id="json-result" #result readonly [value]="output()" spellcheck="false" wrap="off"></textarea>
     <div class="actions"><button type="button" [disabled]="!hasDownload" (click)="copy(result)">Copy</button><button type="button" [disabled]="!hasDownload" (click)="download()">Download</button></div>
   </section>

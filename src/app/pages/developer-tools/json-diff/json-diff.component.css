@@ -12,3 +12,14 @@ button.primary { background: #4f36a5; color: white; }
 button:disabled { opacity: .55; cursor: default; }
 .error { color: var(--danger-color, #c43d4b); }
 [role=status] { min-height: 1.5em; }
+.workbench { border-top: 5px solid #7845c6; }
+.editors section:first-child { border-top: 3px solid #c45360; }
+.editors section:last-child { border-top: 3px solid #26966e; }
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; text-align: start; }
+th, td { padding: .65rem; border-bottom: 1px solid #818da4; text-align: start; vertical-align: top; overflow-wrap: anywhere; }
+.change { display: inline-block; font-weight: 700; padding: .15rem .45rem; border-radius: .25rem; text-transform: capitalize; }
+.added { background: #d6f4e5; color: #125b40; }
+.removed { background: #fae1e5; color: #92263b; }
+.changed { background: #fceaca; color: #71400e; }
+summary { cursor: pointer; margin-block: .6rem; }

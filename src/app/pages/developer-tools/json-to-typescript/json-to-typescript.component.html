@@ -3,6 +3,7 @@
   <h1>JSON to TypeScript Interfaces</h1>
   <p>Generate TypeScript interfaces and types from sample JSON or an API response. Your files stay in your browser.</p>
   <div class="actions"><button type="button" (click)="sample()">Load example</button><button type="button" (click)="edit('')">Clear</button></div>
+  <div class="type-layout">
   <div class="editors">
     <section>
       <h2><label for="json-source">JSON input</label></h2>
@@ -11,11 +12,12 @@
       <textarea id="json-source" #editor [value]="source()" (input)="edit(editor.value)" (paste)="paste($event, editor)" spellcheck="false" wrap="off" placeholder="Paste JSON here"></textarea>
     </section>
   </div>
-  <button type="button" class="primary" (click)="run()">Generate TypeScript</button>
+  <div class="type-options"><label for="json-root-name">Root type name</label><input #typeName id="json-root-name" maxlength="60" [value]="rootName()" (input)="rootName.set(typeName.value); edit(source())" /><button type="button" class="primary" (click)="run()">Generate TypeScript</button></div>
   <p role="status" [class.error]="error()">{{ status() }}</p>
   <section>
-    <h2><label for="json-result">Output</label></h2>
+    <h2><label for="json-result">Output</label> <span class="extension">.ts</span></h2>
     <textarea id="json-result" #result readonly [value]="output()" spellcheck="false" wrap="off"></textarea>
     <div class="actions"><button type="button" [disabled]="!hasDownload" (click)="copy(result)">Copy</button><button type="button" [disabled]="!hasDownload" (click)="download()">Download</button></div>
   </section>
+  </div>
 </div>
