@@ -1,8 +1,6 @@
 import type { Node } from 'jsonc-parser';
 import { formatJsonDocument, jsonPosition, JsonSourceError, parseJsonDocument, type JsonDocument } from '../json-formatter/json-workspace';
 
-export type JsonTool = 'diff' | 'csv' | 'typescript';
-
 function parse(source: string) {
   try {
     const document = parseJsonDocument(source);

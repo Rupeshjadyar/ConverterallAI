@@ -1,1 +1,14 @@
-:host { display: block; min-width: 0; }
+
+.workbench { max-width: 1100px; margin-inline: auto; padding: clamp(12px, 3vw, 28px); }
+nav { font-size: .9rem; margin-bottom: 1rem; }
+h1 { margin: 0; font-size: clamp(1.7rem, 4vw, 2.7rem); }
+h2 { margin: 0 0 .5rem; font-size: 1.05rem; }
+.editors { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 1rem; margin-bottom: 1rem; }
+section { min-width: 0; padding: .9rem; border: 1px solid #818da4; border-radius: .75rem; }
+textarea { display: block; width: 100%; box-sizing: border-box; min-height: 210px; margin-top: .65rem; padding: .8rem; color: #14243a; background: #faf9f6; border: 1px solid #818da4; border-radius: .45rem; font: .9rem/1.45 Consolas, monospace; resize: vertical; }
+.actions { display: flex; flex-wrap: wrap; gap: .5rem; margin-block: .65rem; }
+button { padding: .5rem .8rem; border: 1px solid #818da4; border-radius: .45rem; background: #faf9f6; color: #14243a; cursor: pointer; min-height: 42px; }
+button.primary { background: #4f36a5; color: white; }
+button:disabled { opacity: .55; cursor: default; }
+.error { color: var(--danger-color, #c43d4b); }
+[role=status] { min-height: 1.5em; }

@@ -1,1 +1,27 @@
-<app-json-workbench mode="diff" title="JSON Diff Checker" intro="Compare two JSON documents and review added, removed, and changed values."></app-json-workbench>
+<div class="workbench">
+  <nav aria-label="Breadcrumb"><a routerLink="/">Home</a> / <a routerLink="/developer-tools">Developer Tools</a> / <span aria-current="page">JSON Diff Checker</span></nav>
+  <h1>JSON Diff Checker</h1>
+  <p>Compare two JSON documents and review added, removed, and changed values. Your files stay in your browser.</p>
+  <div class="actions"><button type="button" (click)="sample()">Load example</button><button type="button" (click)="edit(''); edit('', true)">Clear</button></div>
+  <div class="editors">
+    <section>
+      <h2><label for="json-source">Before JSON</label></h2>
+      <button type="button" (click)="file.click()">Open before file</button>
+      <input #file type="file" accept=".json,.txt,application/json" hidden (change)="openFile(file)" />
+      <textarea id="json-source" #editor [value]="source()" (input)="edit(editor.value)" (paste)="paste($event, editor)" spellcheck="false" wrap="off" placeholder="Paste JSON here"></textarea>
+    </section>
+      <section>
+        <h2><label for="json-after">After JSON</label></h2>
+        <button type="button" (click)="secondFile.click()">Open after file</button>
+        <input #secondFile type="file" accept=".json,.txt,application/json" hidden (change)="openFile(secondFile, true)" />
+        <textarea id="json-after" #second [value]="after()" (input)="edit(second.value, true)" (paste)="paste($event, second, true)" spellcheck="false" wrap="off" placeholder="Paste updated JSON here"></textarea>
+      </section>
+  </div>
+  <button type="button" class="primary" (click)="run()">Compare JSON</button>
+  <p role="status" [class.error]="error()">{{ status() }}</p>
+  <section>
+    <h2><label for="json-result">Output</label></h2>
+    <textarea id="json-result" #result readonly [value]="output()" spellcheck="false" wrap="off"></textarea>
+    <div class="actions"><button type="button" [disabled]="!hasDownload" (click)="copy(result)">Copy</button><button type="button" [disabled]="!hasDownload" (click)="download()">Download</button></div>
+  </section>
+</div>
