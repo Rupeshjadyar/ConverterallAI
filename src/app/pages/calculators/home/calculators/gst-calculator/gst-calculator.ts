@@ -1,4 +1,5 @@
-import { Component, OnInit, Inject } from '@angular/core';
+import { AnalyticsService } from '../../../../../services/analytics.service';
+import { Component, OnInit, Inject, inject } from '@angular/core';
 import { CommonModule, DOCUMENT } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 
@@ -10,6 +11,8 @@ import { FormsModule } from '@angular/forms';
   styleUrls: ['./gst-calculator.css']
 })
 export class GstCalculator implements OnInit {
+  private readonly analytics = inject(AnalyticsService);
+
   amount: number | null = 1000;
   gstRate: number = 18;
   gstType: 'exclusive' | 'inclusive' = 'exclusive';
@@ -28,7 +31,7 @@ export class GstCalculator implements OnInit {
     this.calculateGst();
   }
 
-  calculateGst(): void {
+  calculateGst(track = false): void {
     if (this.amount === null || isNaN(this.amount) || this.amount <= 0) {
       this.resetResults();
       return;
@@ -50,6 +53,7 @@ export class GstCalculator implements OnInit {
     this.sgst = this.totalGst / 2;
 
     this.roundResults();
+    if (track) this.analytics.trackCalculatorUsage();
   }
 
   private roundResults(): void {

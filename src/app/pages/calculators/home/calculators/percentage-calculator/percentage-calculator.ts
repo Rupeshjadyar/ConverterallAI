@@ -1,21 +1,5 @@
-// import { Component } from '@angular/core';
-
-// @Component({
-//   selector: 'app-percentage-calculator',
-//   imports: [],
-//   templateUrl: './percentage-calculator.html',
-//   styleUrl: './percentage-calculator.css',
-// })
-// export class PercentageCalculator {
-
-// }
-
-
-
-
-
-
-import { Component, OnInit, OnDestroy, Inject } from '@angular/core';
+import { AnalyticsService } from '../../../../../services/analytics.service';
+import { Component, OnInit, OnDestroy, Inject, inject } from '@angular/core';
 import { CommonModule, DOCUMENT } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 
@@ -27,6 +11,7 @@ import { FormsModule } from '@angular/forms';
   styleUrl: './percentage-calculator.css'
 })
 export class PercentageCalculator implements OnInit, OnDestroy {
+  private readonly analytics = inject(AnalyticsService);
 
   activeTab: 'find' | 'what' | 'change' = 'find';
 
@@ -72,7 +57,7 @@ export class PercentageCalculator implements OnInit, OnDestroy {
   }
 
   // What is X% of Y
-  calculatePercentOf(): void {
+  calculatePercentOf(track = false): void {
     if (
       this.percentValue === null ||
       this.numberValue === null ||
@@ -86,10 +71,11 @@ export class PercentageCalculator implements OnInit, OnDestroy {
     this.result1 = this.round(
       (this.percentValue * this.numberValue) / 100
     );
+    if (track) this.analytics.trackCalculatorUsage();
   }
 
   // X is what % of Y
-  calculateWhatPercent(): void {
+  calculateWhatPercent(track = false): void {
     if (
       this.partValue === null ||
       this.wholeValue === null ||
@@ -104,10 +90,11 @@ export class PercentageCalculator implements OnInit, OnDestroy {
     this.result2 = this.round(
       (this.partValue / this.wholeValue) * 100
     );
+    if (track) this.analytics.trackCalculatorUsage();
   }
 
   // Percentage Increase / Decrease
-  calculatePercentChange(): void {
+  calculatePercentChange(track = false): void {
     if (
       this.oldValue === null ||
       this.newValue === null ||
@@ -122,6 +109,7 @@ export class PercentageCalculator implements OnInit, OnDestroy {
     this.result3 = this.round(
       ((this.newValue - this.oldValue) / Math.abs(this.oldValue)) * 100
     );
+    if (track) this.analytics.trackCalculatorUsage();
   }
 
   private round(value: number): number {

@@ -1,4 +1,5 @@
-import { Component, OnInit, Inject } from '@angular/core';
+import { AnalyticsService } from '../../../../../services/analytics.service';
+import { Component, OnInit, Inject, inject } from '@angular/core';
 import { CommonModule, DOCUMENT } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 
@@ -10,6 +11,8 @@ import { FormsModule } from '@angular/forms';
   styleUrls: ['./date-calculator.css']
 })
 export class DateCalculator implements OnInit {
+  private readonly analytics = inject(AnalyticsService);
+
   startDate: string = '';
   endDate: string = '';
 
@@ -32,7 +35,7 @@ export class DateCalculator implements OnInit {
     this.calculateDifference();
   }
 
-  calculateDifference(): void {
+  calculateDifference(track = false): void {
     if (!this.startDate || !this.endDate) {
       this.resetResults();
       return;
@@ -40,6 +43,11 @@ export class DateCalculator implements OnInit {
 
     const start = new Date(this.startDate);
     const end = new Date(this.endDate);
+
+    if (!Number.isFinite(start.getTime()) || !Number.isFinite(end.getTime())) {
+      this.resetResults();
+      return;
+    }
 
     const diffTime = Math.abs(end.getTime() - start.getTime());
     const diffDays = Math.round(diffTime / (1000 * 60 * 60 * 24));
@@ -56,6 +64,7 @@ export class DateCalculator implements OnInit {
     this.weeksDiff = Number((diffDays / 7).toFixed(1));
     this.monthsDiff = Number((diffDays / 30.4375).toFixed(1));
     this.yearsDiff = Number((diffDays / 365.25).toFixed(2));
+    if (track) this.analytics.trackCalculatorUsage();
   }
 
   private resetResults(): void {

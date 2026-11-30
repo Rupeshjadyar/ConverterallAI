@@ -36,7 +36,7 @@
             class="calc-input"
             placeholder="500000"
             [(ngModel)]="loanAmount"
-            (input)="calculateEMI()">
+            (ngModelChange)="calculateEMI(true)">
 
           <span class="input-addon">₹</span>
         </div>
@@ -55,7 +55,7 @@
             class="calc-input"
             placeholder="8.5"
             [(ngModel)]="interestRate"
-            (input)="calculateEMI()">
+            (ngModelChange)="calculateEMI(true)">
 
           <span class="input-addon">%</span>
         </div>
@@ -73,7 +73,7 @@
           class="calc-input"
           placeholder="5"
           [(ngModel)]="loanTenure"
-          (input)="calculateEMI()">
+          (ngModelChange)="calculateEMI(true)">
       </div>
 
     </div>

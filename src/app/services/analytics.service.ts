@@ -2,6 +2,7 @@ import { Injectable, Injector, effect, inject, signal, untracked, PLATFORM_ID } 
 import { isPlatformBrowser } from '@angular/common';
 import { Router, NavigationEnd } from '@angular/router';
 import { filter } from 'rxjs/operators';
+import { CALCULATOR_USAGE, isCalculatorPath } from '../data/calculator-usage';
 import { PrivacyPreferencesService } from './privacy-preferences.service';
 
 export interface CountryStat {
@@ -69,6 +70,7 @@ export class AnalyticsService {
   public analyticsData = signal<AnalyticsState>(this.getEmptyState());
   private pollingTimer: any = null;
   private consecutiveErrors = 0;
+  private pendingCalculatorRun?: ReturnType<typeof setTimeout>;
 
   init(): void {
     if (!this.isBrowser || this.initialized) return;
@@ -205,6 +207,20 @@ export class AnalyticsService {
     .catch(() => {});
   }
 
+  public trackCalculatorUsage(): void {
+    if (!this.isBrowser || !this.preferences.allowsOptional()) return;
+    const path = this.router.url.split(/[?#]/, 1)[0];
+    if (!isCalculatorPath(path)) return;
+
+    clearTimeout(this.pendingCalculatorRun);
+    // Treat typing and slider movement as one calculation when the input settles.
+    this.pendingCalculatorRun = setTimeout(() => {
+      if (this.router.url.split(/[?#]/, 1)[0] === path) {
+        this.trackToolUsage(CALCULATOR_USAGE[path], 'calculator');
+      }
+    }, 500);
+  }
+
   public trackToolUsage(toolName: string, category: 'pdf' | 'image' | 'audio' | 'calculator', details?: string): void {
     if (!this.isBrowser || !this.preferences.allowsOptional()) return;
     const visitorId = this.ensureVisitorId();
@@ -220,7 +236,7 @@ export class AnalyticsService {
       browser: this.getBrowserName()
     };
 
-    void fetch('/api/telemetry/event', {
+    void fetch(category === 'calculator' ? '/api/calculator-usage' : '/api/telemetry/event', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(payload)

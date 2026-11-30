@@ -10,7 +10,7 @@
         type="number"
         class="input-field"
         [(ngModel)]="monthlyInvestment"
-        (ngModelChange)="calculateSip()"
+        (ngModelChange)="calculateSip(true)"
         placeholder="e.g. 5000"
       />
     </div>
@@ -23,7 +23,7 @@
           type="number"
           class="input-field"
           [(ngModel)]="expectedReturnRate"
-          (ngModelChange)="calculateSip()"
+          (ngModelChange)="calculateSip(true)"
           placeholder="e.g. 12"
         />
       </div>
@@ -35,7 +35,7 @@
           type="number"
           class="input-field"
           [(ngModel)]="timePeriod"
-          (ngModelChange)="calculateSip()"
+          (ngModelChange)="calculateSip(true)"
           placeholder="e.g. 10"
         />
       </div>

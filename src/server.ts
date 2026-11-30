@@ -6,6 +6,8 @@ import {
 } from '@angular/ssr/node';
 import express, { Request, Response, NextFunction } from 'express';
 import { timingSafeEqual } from 'node:crypto';
+import { CALCULATOR_USAGE, isCalculatorPath } from './app/data/calculator-usage';
+import { calculatorDashboard } from './calculator-dashboard';
 import { TOOL_ALIASES } from './app/data/tool-locales.data';
 import { TTS_LANGUAGES } from './app/data/tts-languages.data';
 import { join } from 'node:path';
@@ -140,6 +142,7 @@ app.post('/api/tts', async (req: Request, res: Response): Promise<void> => {
 const TELEMETRY_FILE = process.env['ANALYTICS_FILE'] || join(process.cwd(), 'analytics-live.json');
 
 interface LiveAnalyticsStore {
+  calculatorDays: Record<string, Record<string, number>>;
   totalVisitors: number;
   totalPageViews: number;
   totalToolExecutions: number;
@@ -168,6 +171,7 @@ function getInitialStore(): LiveAnalyticsStore {
     totalToolExecutions: 0,
     totalDataSavedMB: 0,
     visitorSet: {},
+    calculatorDays: {},
     topCountries: {},
     topTools: {},
     weeklyTraffic: {},
@@ -278,10 +282,49 @@ app.get('/api/telemetry/stats', (req: Request, res: Response) => {
   });
 });
 
+const calculatorDate = (offset = 0) =>
+  new Date(Date.now() + 330 * 60_000 + offset * 86_400_000).toISOString().slice(0, 10);
+
+app.get('/admin/calculators', (req, res) => {
+  res.set({ 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex, nofollow' });
+  const token = process.env['ADMIN_DASHBOARD_TOKEN'];
+  if (!token) {
+    res.sendStatus(404);
+    return;
+  }
+
+  const supplied = Buffer.from(req.get('Authorization') || '');
+  const expected = Buffer.from('Basic ' + Buffer.from('admin:' + token).toString('base64'));
+  if (supplied.length !== expected.length || !timingSafeEqual(supplied, expected)) {
+    res.set('WWW-Authenticate', 'Basic realm="ConverterAllAI Admin", charset="UTF-8"').sendStatus(401);
+    return;
+  }
+
+  const today = calculatorDate();
+  const rows = Object.entries(CALCULATOR_USAGE).map(([path, name]) => ({
+    path,
+    name,
+    total: liveStore.topTools[name]?.route === path ? liveStore.topTools[name].count : 0,
+    today: liveStore.calculatorDays[today]?.[path] ?? 0,
+  }));
+  const days = Array.from({ length: 7 }, (_, index) => {
+    const date = calculatorDate(index - 6);
+    const count = Object.values(liveStore.calculatorDays[date] ?? {}).reduce((sum, value) => sum + value, 0);
+    return { date, count };
+  });
+  res.type('html').send(calculatorDashboard(rows, days));
+});
+
 // POST Telemetry Event
-app.post('/api/telemetry/event', (req: Request, res: Response) => {
+app.post(['/api/telemetry/event', '/api/calculator-usage'], (req: Request, res: Response) => {
   try {
     const { type, visitorId, path, toolName, category, details, countryCode, countryName, flag, device, browser } = req.body || {};
+
+    if ((req.path === '/api/calculator-usage' && category !== 'calculator') ||
+        (category === 'calculator' && (type !== 'tool' || !isCalculatorPath(path) || toolName !== CALCULATOR_USAGE[path]))) {
+      res.sendStatus(400);
+      return;
+    }
 
     // 1. Detect Country
     const cfCountry = (req.headers['cf-ipcountry'] || req.headers['x-country-code'] || countryCode || 'IN') as string;
@@ -361,6 +404,16 @@ app.post('/api/telemetry/event', (req: Request, res: Response) => {
         };
       }
       liveStore.topTools[toolName].count += 1;
+
+      if (cat === 'calculator' && isCalculatorPath(path)) {
+        const day = calculatorDate();
+        const counts = liveStore.calculatorDays[day] ??= {};
+        counts[path] = (counts[path] ?? 0) + 1;
+        const cutoff = calculatorDate(-6);
+        for (const date of Object.keys(liveStore.calculatorDays)) {
+          if (date < cutoff) delete liveStore.calculatorDays[date];
+        }
+      }
 
       liveStore.recentActivities.unshift({
         id: Date.now().toString(),

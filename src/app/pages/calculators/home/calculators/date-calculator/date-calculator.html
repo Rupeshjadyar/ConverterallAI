@@ -10,7 +10,7 @@
         type="date"
         class="input-field"
         [(ngModel)]="startDate"
-        (ngModelChange)="calculateDifference()"
+        (ngModelChange)="calculateDifference(true)"
       />
     </div>
 
@@ -21,7 +21,7 @@
         type="date"
         class="input-field"
         [(ngModel)]="endDate"
-        (ngModelChange)="calculateDifference()"
+        (ngModelChange)="calculateDifference(true)"
       />
     </div>
   </div>

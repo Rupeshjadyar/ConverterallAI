@@ -1,4 +1,5 @@
-import { Component, OnInit, Inject } from '@angular/core';
+import { AnalyticsService } from '../../../../../services/analytics.service';
+import { Component, OnInit, Inject, inject } from '@angular/core';
 import { CommonModule, DOCUMENT } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 
@@ -10,6 +11,8 @@ import { FormsModule } from '@angular/forms';
   styleUrls: ['./age-calculator.css']
 })
 export class AgeCalculator implements OnInit {
+  private readonly analytics = inject(AnalyticsService);
+
   birthDate: string = '';
   referenceDate: string = new Date().toISOString().split('T')[0];
 
@@ -36,7 +39,7 @@ export class AgeCalculator implements OnInit {
     this.calculateAge();
   }
 
-  calculateAge(): void {
+  calculateAge(track = false): void {
     if (!this.birthDate || !this.referenceDate) {
       this.resetResults();
       return;
@@ -45,51 +48,47 @@ export class AgeCalculator implements OnInit {
     const birth = new Date(this.birthDate);
     const ref = new Date(this.referenceDate);
 
-    if (birth > ref) {
+    if (!Number.isFinite(birth.getTime()) || !Number.isFinite(ref.getTime()) || birth > ref) {
       this.resetResults();
       return;
     }
 
-    let years = ref.getFullYear() - birth.getFullYear();
-    let months = ref.getMonth() - birth.getMonth();
-    let days = ref.getDate() - birth.getDate();
-
-    if (days < 0) {
-      months--;
-      // Get days in preceding month
-      const prevMonth = new Date(ref.getFullYear(), ref.getMonth(), 0);
-      days += prevMonth.getDate();
+    const dayMs = 86_400_000;
+    let months = (ref.getUTCFullYear() - birth.getUTCFullYear()) * 12
+      + ref.getUTCMonth() - birth.getUTCMonth();
+    let anniversary = this.addCalendarMonths(birth, months);
+    if (anniversary > ref) {
+      anniversary = this.addCalendarMonths(birth, --months);
     }
 
-    if (months < 0) {
-      years--;
-      months += 12;
-    }
-
-    this.years = years;
-    this.months = months;
-    this.days = days;
-
-    // Total metrics
-    const diffTime = Math.abs(ref.getTime() - birth.getTime());
-    this.totalDays = Math.floor(diffTime / (1000 * 60 * 60 * 24));
-    this.totalMonths = (years * 12) + months;
+    this.years = Math.floor(months / 12);
+    this.months = months % 12;
+    this.days = (ref.getTime() - anniversary.getTime()) / dayMs;
+    this.totalDays = (ref.getTime() - birth.getTime()) / dayMs;
+    this.totalMonths = months;
     this.totalWeeks = Math.floor(this.totalDays / 7);
     this.totalHours = this.totalDays * 24;
     this.totalMinutes = this.totalHours * 60;
 
-    // Next Birthday calculation
-    const nextBday = new Date(birth);
-    nextBday.setFullYear(ref.getFullYear());
-    if (nextBday < ref) {
-      nextBday.setFullYear(ref.getFullYear() + 1);
+    let nextBirthday = this.addCalendarMonths(birth, (ref.getUTCFullYear() - birth.getUTCFullYear()) * 12);
+    if (nextBirthday < ref) {
+      nextBirthday = this.addCalendarMonths(birth, (ref.getUTCFullYear() - birth.getUTCFullYear() + 1) * 12);
     }
+    let remainingMonths = (nextBirthday.getUTCFullYear() - ref.getUTCFullYear()) * 12
+      + nextBirthday.getUTCMonth() - ref.getUTCMonth();
+    if (this.addCalendarMonths(ref, remainingMonths) > nextBirthday) remainingMonths--;
+    const remainingDays = nextBirthday.getTime() - this.addCalendarMonths(ref, remainingMonths).getTime();
+    this.nextBirthdayMonths = remainingMonths;
+    this.nextBirthdayDays = remainingDays / dayMs;
+    if (track) this.analytics.trackCalculatorUsage();
+  }
 
-    let diffBday = nextBday.getTime() - ref.getTime();
-    let bdayDays = Math.ceil(diffBday / (1000 * 60 * 60 * 24));
-    
-    this.nextBirthdayMonths = Math.floor(bdayDays / 30.4375);
-    this.nextBirthdayDays = Math.ceil(bdayDays % 30.4375);
+  private addCalendarMonths(date: Date, months: number): Date {
+    const result = new Date(date);
+    result.setUTCDate(1);
+    result.setUTCMonth(result.getUTCMonth() + months + 1, 0);
+    result.setUTCDate(Math.min(date.getUTCDate(), result.getUTCDate()));
+    return result;
   }
 
   private resetResults(): void {

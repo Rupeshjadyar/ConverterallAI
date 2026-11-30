@@ -59,7 +59,7 @@
             class="calc-input"
             placeholder="20"
             [(ngModel)]="percentValue"
-            (input)="calculatePercentOf()">
+            (ngModelChange)="calculatePercentOf(true)">
 
           <span class="input-addon">%</span>
         </div>
@@ -76,7 +76,7 @@
           class="calc-input"
           placeholder="500"
           [(ngModel)]="numberValue"
-          (input)="calculatePercentOf()">
+          (ngModelChange)="calculatePercentOf(true)">
       </div>
 
     </div>
@@ -121,7 +121,7 @@
           class="calc-input"
           placeholder="75"
           [(ngModel)]="partValue"
-          (input)="calculateWhatPercent()">
+          (ngModelChange)="calculateWhatPercent(true)">
       </div>
 
       <div class="field-box">
@@ -135,7 +135,7 @@
           class="calc-input"
           placeholder="300"
           [(ngModel)]="wholeValue"
-          (input)="calculateWhatPercent()">
+          (ngModelChange)="calculateWhatPercent(true)">
       </div>
 
     </div>
@@ -180,7 +180,7 @@
           class="calc-input"
           placeholder="100"
           [(ngModel)]="oldValue"
-          (input)="calculatePercentChange()">
+          (ngModelChange)="calculatePercentChange(true)">
       </div>
 
       <div class="field-box">
@@ -194,7 +194,7 @@
           class="calc-input"
           placeholder="120"
           [(ngModel)]="newValue"
-          (input)="calculatePercentChange()">
+          (ngModelChange)="calculatePercentChange(true)">
       </div>
 
     </div>

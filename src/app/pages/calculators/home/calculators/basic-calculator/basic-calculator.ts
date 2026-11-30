@@ -1,4 +1,5 @@
-import { Component, HostListener } from '@angular/core';
+import { AnalyticsService } from '../../../../../services/analytics.service';
+import { Component, HostListener, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 
@@ -10,6 +11,8 @@ import { FormsModule } from '@angular/forms';
   styleUrl: './basic-calculator.css',
 })
 export class BasicCalculator {
+  private readonly analytics = inject(AnalyticsService);
+
    displayValue = '0';
   previousValue = '';
   operation = '';
@@ -19,7 +22,8 @@ export class BasicCalculator {
   handleKeyboardEvent(event: KeyboardEvent) {
     const key = event.key;
 
-    if (/[0-9]/.test(key)) {
+    if (event.target instanceof HTMLElement && event.target.closest('input, textarea, select, [contenteditable]')) return;
+    if (/^[0-9]$/.test(key)) {
       this.inputDigit(key);
     } else if (key === '.') {
       this.inputDecimal();
@@ -123,6 +127,7 @@ export class BasicCalculator {
         return;
       }
       this.displayValue = String(result);
+      this.analytics.trackCalculatorUsage();
       this.previousValue = '';
       this.operation = '';
       this.waitingForOperand = true;

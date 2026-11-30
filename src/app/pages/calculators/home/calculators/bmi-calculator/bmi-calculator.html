@@ -12,8 +12,8 @@
         <label>Weight</label>
         <span class="unit-label">{{ unit === 'metric' ? 'kg' : 'lbs' }}</span>
       </div>
-      <input type="number" min="1" [(ngModel)]="weight" (input)="calculate()" class="calc-input">
-      <input type="range" [min]="unit === 'metric' ? 20 : 44" [max]="unit === 'metric' ? 200 : 440" [(ngModel)]="weight" (input)="calculate()" class="custom-slider">
+      <input type="number" min="1" [(ngModel)]="weight" (ngModelChange)="calculate(true)" class="calc-input">
+      <input type="range" [min]="unit === 'metric' ? 20 : 44" [max]="unit === 'metric' ? 200 : 440" [(ngModel)]="weight" (ngModelChange)="calculate(true)" class="custom-slider">
     </div>
 
     <div class="input-field">
@@ -21,8 +21,8 @@
         <label>Height</label>
         <span class="unit-label">{{ unit === 'metric' ? 'cm' : 'inches' }}</span>
       </div>
-      <input type="number" min="1" [(ngModel)]="height" (input)="calculate()" class="calc-input">
-      <input type="range" [min]="unit === 'metric' ? 100 : 39" [max]="unit === 'metric' ? 250 : 98" [(ngModel)]="height" (input)="calculate()" class="custom-slider">
+      <input type="number" min="1" [(ngModel)]="height" (ngModelChange)="calculate(true)" class="calc-input">
+      <input type="range" [min]="unit === 'metric' ? 100 : 39" [max]="unit === 'metric' ? 250 : 98" [(ngModel)]="height" (ngModelChange)="calculate(true)" class="custom-slider">
     </div>
   </div>
 

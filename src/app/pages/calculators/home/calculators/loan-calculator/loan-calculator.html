@@ -10,7 +10,7 @@
         type="number"
         class="input-field"
         [(ngModel)]="loanAmount"
-        (ngModelChange)="calculateLoan()"
+        (ngModelChange)="calculateLoan(true)"
         placeholder="e.g. 1000000"
       />
     </div>
@@ -23,7 +23,7 @@
           type="number"
           class="input-field"
           [(ngModel)]="interestRate"
-          (ngModelChange)="calculateLoan()"
+          (ngModelChange)="calculateLoan(true)"
           placeholder="e.g. 8.5"
         />
       </div>
@@ -35,7 +35,7 @@
           type="number"
           class="input-field"
           [(ngModel)]="loanTenure"
-          (ngModelChange)="calculateLoan()"
+          (ngModelChange)="calculateLoan(true)"
           placeholder="e.g. 15"
         />
       </div>

@@ -1,3 +1,4 @@
+import { build } from 'esbuild';
 import { copyFileSync, existsSync, renameSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { TOOL_ALIASES } from '../src/app/data/tool-locales.data.ts';
@@ -27,3 +28,16 @@ for (const [alias, canonical] of Object.entries(TOOL_ALIASES)) {
 
 copyFileSync(join(browser, 'index.csr.html'), join(browser, 'index.html'));
 writeFileSync(join(browser, '_redirects'), [...redirects, ''].join('\n'));
+
+await build({
+  entryPoints: ['scripts/calculator-pages-worker.ts'],
+  outfile: join(browser, '_worker.js'),
+  bundle: true,
+  format: 'esm',
+  target: 'es2022',
+});
+writeFileSync(join(browser, '_routes.json'), JSON.stringify({
+  version: 1,
+  include: ['/api/calculator-usage', '/admin/calculators'],
+  exclude: [],
+}));

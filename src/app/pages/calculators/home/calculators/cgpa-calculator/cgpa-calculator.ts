@@ -1,4 +1,5 @@
-import { Component, OnInit, Inject } from '@angular/core';
+import { AnalyticsService } from '../../../../../services/analytics.service';
+import { Component, OnInit, Inject, inject } from '@angular/core';
 import { CommonModule, DOCUMENT } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 
@@ -15,6 +16,8 @@ interface Semester {
   styleUrls: ['./cgpa-calculator.css']
 })
 export class CgpaCalculator implements OnInit {
+  private readonly analytics = inject(AnalyticsService);
+
   semesters: Semester[] = [
     { sgpa: null, credits: null },
     { sgpa: null, credits: null }
@@ -40,7 +43,7 @@ export class CgpaCalculator implements OnInit {
     }
   }
 
-  calculateCgpa(): void {
+  calculateCgpa(track = false): void {
     const validSemesters = this.semesters.filter(
       sem => sem.sgpa !== null && !isNaN(sem.sgpa) && sem.sgpa >= 0
     );
@@ -73,5 +76,6 @@ export class CgpaCalculator implements OnInit {
 
     // Standard formula: CGPA * 9.5
     this.percentage = Number((this.cgpa * 9.5).toFixed(2));
+    if (track) this.analytics.trackCalculatorUsage();
   }
 }

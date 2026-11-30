@@ -1,4 +1,5 @@
-import { Component, signal } from '@angular/core';
+import { AnalyticsService } from '../../../../services/analytics.service';
+import { Component, signal, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { BMI_EN, BMI_HINDI } from '../../../../data/tool-locales.data';
 
@@ -32,6 +33,8 @@ import { BMI_EN, BMI_HINDI } from '../../../../data/tool-locales.data';
   `,
 })
 export class BmiHindiComponent {
+  private readonly analytics = inject(AnalyticsService);
+
   protected readonly copy = BMI_HINDI;
   protected readonly english = BMI_EN;
   protected readonly result = signal('');
@@ -40,6 +43,7 @@ export class BmiHindiComponent {
     const bmi = weight / (height / 100) ** 2;
     if (weight > 0 && height > 0 && Number.isFinite(bmi)) {
       this.result.set('आपका बीएमआई: ' + new Intl.NumberFormat('hi-IN', { maximumFractionDigits: 1 }).format(bmi));
+      this.analytics.trackCalculatorUsage();
     }
   }
 }

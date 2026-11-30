@@ -10,7 +10,7 @@
         type="date"
         class="input-field"
         [(ngModel)]="birthDate"
-        (ngModelChange)="calculateAge()"
+        (ngModelChange)="calculateAge(true)"
       />
     </div>
 
@@ -21,7 +21,7 @@
         type="date"
         class="input-field"
         [(ngModel)]="referenceDate"
-        (ngModelChange)="calculateAge()"
+        (ngModelChange)="calculateAge(true)"
       />
     </div>
   </div>

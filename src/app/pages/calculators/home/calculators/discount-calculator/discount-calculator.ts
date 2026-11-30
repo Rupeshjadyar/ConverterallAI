@@ -1,4 +1,5 @@
-import { Component, OnInit, Inject } from '@angular/core';
+import { AnalyticsService } from '../../../../../services/analytics.service';
+import { Component, OnInit, Inject, inject } from '@angular/core';
 import { CommonModule, DOCUMENT } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 
@@ -10,6 +11,8 @@ import { FormsModule } from '@angular/forms';
   styleUrls: ['./discount-calculator.css']
 })
 export class DiscountCalculator implements OnInit {
+  private readonly analytics = inject(AnalyticsService);
+
   originalPrice: number | null = 100;
   discountPercent: number | null = 20;
   additionalTaxPercent: number | null = 0;
@@ -26,7 +29,7 @@ export class DiscountCalculator implements OnInit {
     this.calculateDiscount();
   }
 
-  calculateDiscount(): void {
+  calculateDiscount(track = false): void {
     if (this.discountPercent !== null && this.discountPercent > 100) {
       this.discountError = 'Discount cannot exceed 100%';
     } else if (this.discountPercent !== null && this.discountPercent < 0) {
@@ -53,5 +56,6 @@ export class DiscountCalculator implements OnInit {
 
     this.savingAmount = Number(discountValue.toFixed(2));
     this.finalPrice = Number((priceAfterDiscount + taxValue).toFixed(2));
+    if (track) this.analytics.trackCalculatorUsage();
   }
 }

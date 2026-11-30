@@ -10,7 +10,7 @@
         type="number"
         class="input-field"
         [(ngModel)]="amount"
-        (ngModelChange)="calculateGst()"
+        (ngModelChange)="calculateGst(true)"
         placeholder="Enter amount"
       />
     </div>
@@ -21,7 +21,7 @@
         id="gst-rate-select"
         class="input-field"
         [(ngModel)]="gstRate"
-        (ngModelChange)="calculateGst()"
+        (ngModelChange)="calculateGst(true)"
       >
         <option [value]="5">5%</option>
         <option [value]="12">12%</option>
@@ -35,14 +35,14 @@
     <button
       class="toggle-btn"
       [class.active]="gstType === 'exclusive'"
-      (click)="gstType = 'exclusive'; calculateGst()"
+      (click)="gstType = 'exclusive'; calculateGst(true)"
     >
       GST Exclusive
     </button>
     <button
       class="toggle-btn"
       [class.active]="gstType === 'inclusive'"
-      (click)="gstType = 'inclusive'; calculateGst()"
+      (click)="gstType = 'inclusive'; calculateGst(true)"
     >
       GST Inclusive
     </button>

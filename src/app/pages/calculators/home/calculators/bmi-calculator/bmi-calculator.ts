@@ -1,17 +1,5 @@
-// import { Component } from '@angular/core';
-
-// @Component({
-//   selector: 'app-bmi-calculator',
-//   imports: [],
-//   templateUrl: './bmi-calculator.html',
-//   styleUrl: './bmi-calculator.css',
-// })
-// export class BmiCalculator {
-
-// }
-
-
-import { Component } from '@angular/core';
+import { AnalyticsService } from '../../../../../services/analytics.service';
+import { Component, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 
@@ -23,6 +11,7 @@ import { FormsModule } from '@angular/forms';
   styleUrl: './bmi-calculator.css',
 })
 export class BmiCalculator {
+  private readonly analytics = inject(AnalyticsService);
   unit: 'metric' | 'imperial' = 'metric';
   weight = 70;
   height = 170;
@@ -49,7 +38,7 @@ export class BmiCalculator {
     this.calculate();
   }
 
-  calculate() {
+  calculate(track = false) {
     // Prevent mathematical crashes if inputs are wiped clean by user
     if (!this.weight || !this.height || this.weight <= 0 || this.height <= 0) {
       this.bmi = null;
@@ -77,6 +66,7 @@ export class BmiCalculator {
       this.category = 'Obese';
       this.categoryClass = 'obese';
     }
+    if (track) this.analytics.trackCalculatorUsage();
   }
 
   get markerPosition(): string {

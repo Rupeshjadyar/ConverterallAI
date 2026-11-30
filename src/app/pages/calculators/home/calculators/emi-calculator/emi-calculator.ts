@@ -1,4 +1,5 @@
-import { Component, OnInit, OnDestroy, Inject } from '@angular/core';
+import { AnalyticsService } from '../../../../../services/analytics.service';
+import { Component, OnInit, OnDestroy, Inject, inject } from '@angular/core';
 import { CommonModule, DOCUMENT } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 
@@ -10,6 +11,8 @@ import { FormsModule } from '@angular/forms';
   styleUrls: ['./emi-calculator.css']
 })
 export class EmiCalculator implements OnInit, OnDestroy {
+  private readonly analytics = inject(AnalyticsService);
+
 
   // Inputs
   loanAmount: number | null = 500000;
@@ -37,14 +40,14 @@ export class EmiCalculator implements OnInit, OnDestroy {
     }
   }
 
-  calculateEMI(): void {
+  calculateEMI(track = false): void {
 
     if (
       this.loanAmount === null ||
       this.interestRate === null ||
       this.loanTenure === null ||
       this.loanAmount <= 0 ||
-      this.interestRate <= 0 ||
+      this.interestRate < 0 ||
       this.loanTenure <= 0
     ) {
       this.monthlyEMI = null;
@@ -61,11 +64,8 @@ export class EmiCalculator implements OnInit, OnDestroy {
     const totalMonths =
       this.loanTenure * 12;
 
-    const emi =
-      principal *
-      monthlyRate *
-      Math.pow(1 + monthlyRate, totalMonths) /
-      (Math.pow(1 + monthlyRate, totalMonths) - 1);
+    const emi = monthlyRate === 0 ? principal / totalMonths
+      : principal * monthlyRate / -Math.expm1(-totalMonths * Math.log1p(monthlyRate));
 
     const totalPayment =
       emi * totalMonths;
@@ -81,6 +81,7 @@ export class EmiCalculator implements OnInit, OnDestroy {
 
     this.totalInterest =
       this.round(totalInterest);
+    if (track) this.analytics.trackCalculatorUsage();
   }
 
   private round(value: number): number {
